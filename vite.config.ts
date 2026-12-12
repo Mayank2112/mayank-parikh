@@ -6,8 +6,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Relative base so the build works from a CloudFront root or a sub-path.
-  base: './',
+  // Root-absolute base: the invite lives at /wedding/invite, so relative asset paths would break there.
+  base: '/',
   test: {
     environment: 'happy-dom',
     include: ['src/**/*.test.{ts,tsx}'],

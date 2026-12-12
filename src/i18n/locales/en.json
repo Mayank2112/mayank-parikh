@@ -158,6 +158,11 @@
     "close": "Close",
     "celebrate": "LET’S CELEBRATE"
   },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address does not lead to the wedding invitation. Please check the link you were sent.",
+    "home": "Go to the invitation"
+  },
   "shadi": {
     "ritualLabel": "Shadi ritual",
     "hastmilap": "Hastmilap",
