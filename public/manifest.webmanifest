@@ -1,0 +1,14 @@
+{
+  "name": "Wedding Invitation",
+  "short_name": "Wedding",
+  "description": "Wedding invitation, 1–2 February 2027, Manmandir Garden, Indore",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf3",
+  "theme_color": "#7a1f2b",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

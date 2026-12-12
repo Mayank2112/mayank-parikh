@@ -1,0 +1,173 @@
+{
+  "nav": {
+    "skip": "Skip intro",
+    "prev": "Previous scene",
+    "next": "Next scene",
+    "replay": "Replay invitation",
+    "musicOn": "Turn music on",
+    "musicOff": "Turn music off",
+    "progress": "Scene {{current}} of {{total}}",
+    "sceneNav": "Scenes"
+  },
+  "hero": {
+    "langLabel": "Language"
+  },
+  "loading": {
+    "preparing": "Preparing your invitation…"
+  },
+  "scenes": {
+    "ganesh": {
+      "shlok": "॥ श्री गणेशाय नमः ॥",
+      "eyebrow": "With the divine blessings of Lord Ganesha",
+      "title": "GANESH PUJAN",
+      "line": "May this beautiful beginning bring happiness, prosperity and blessings.",
+      "cta": "🙏 TAP TO RECEIVE BLESSINGS"
+    },
+    "haldi": {
+      "title": "HALDI CEREMONY",
+      "line1": "A little turmeric, a lot of love!",
+      "line2": "Let the yellow celebrations begin!",
+      "cta": "💛 TAP TO CELEBRATE 💛"
+    },
+    "generic": {
+      "cta": "✨ TAP TO CELEBRATE ✨"
+    },
+    "meta": {
+      "date": "Date",
+      "time": "Time",
+      "venue": "Venue",
+      "tba": "To be announced",
+      "ist": "IST",
+      "addToCalendar": "Add to calendar"
+    },
+    "back": "← Back to timeline"
+  },
+  "details": {
+    "title": "Details"
+  },
+  "venue": {
+    "title": "Venue",
+    "openMaps": "Open in Maps",
+    "copyAddress": "Copy address",
+    "copied": "Address copied!",
+    "copyFailed": "Could not copy. Please select and copy manually."
+  },
+  "family": {
+    "title": "Family"
+  },
+  "songs": {
+    "title": "Song requests",
+    "intro": "Tell the DJ what to play. Your request is saved on this device for now.",
+    "name": "Your name",
+    "song": "Song name",
+    "moment": "Celebration moment",
+    "momentPlaceholder": "Choose a moment",
+    "moments": {
+      "baraat": "Baraat",
+      "sangeet": "Sangeet",
+      "haldi": "Haldi",
+      "mehendi": "Mehendi",
+      "reception": "Reception",
+      "other": "Other"
+    },
+    "dedication": "Dedication note (optional)",
+    "addToList": "Add to list",
+    "shareWhatsApp": "Share on WhatsApp",
+    "added": "Added to your list.",
+    "required": "Please enter your name and a song name.",
+    "yourList": "Your list",
+    "empty": "No songs yet.",
+    "remove": "Remove"
+  },
+  "music": {
+    "volume": "Volume",
+    "unavailable": "Music file not available."
+  },
+  "share": {
+    "invite": "Share invite",
+    "copyLink": "Copy link",
+    "linkCopied": "Invite link copied!",
+    "whatsApp": "Share on WhatsApp",
+    "message": "You are invited to the wedding of {{couple}}! Dates: 1 & 2 February 2027, Indore. Details here:"
+  },
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "welcome": {
+    "blessing": "॥ श्री गणेशाय नमः ॥",
+    "hello": "HELLO,",
+    "guestDefault": "DEAR GUEST",
+    "family": "The Parikh Family",
+    "invites": "cordially invites you to celebrate",
+    "title": "THE WEDDING CELEBRATION",
+    "message": "With love, blessings and joy, we invite you to be part of our special celebration.",
+    "tapGate": "✨ TAP THE GATE TO ENTER ✨"
+  },
+  "overview": {
+    "title": "THE WEDDING CELEBRATIONS",
+    "tagline": "Every celebration tells a beautiful story.",
+    "join": "Join us for our special moments",
+    "timelineLabel": "Wedding celebrations timeline",
+    "prevEvent": "Previous celebration",
+    "nextEvent": "Next celebration",
+    "enter": "ENTER CELEBRATION",
+    "details": "Venue & details",
+    "ganeshHint": "Tap to receive divine blessings"
+  },
+  "blessing": {
+    "shlok": "॥ श्री गणेशाय नमः ॥",
+    "withDivine": "With the divine blessings of Lord Ganesha",
+    "may": "May Lord Ganesha bless this beautiful union with happiness, prosperity and everlasting love.",
+    "tap": "TAP TO RECEIVE BLESSINGS",
+    "final": "GANPATI BAPPA MORYA!",
+    "finalLine": "May all obstacles be removed and may this new beginning be filled with divine blessings.",
+    "continue": "CONTINUE TO CELEBRATIONS",
+    "replay": "Replay blessing",
+    "skip": "Skip",
+    "close": "Close"
+  },
+  "haldi": {
+    "title": "HALDI CEREMONY",
+    "line1": "A little turmeric, a lot of love!",
+    "line2": "Let the celebrations begin!",
+    "tap": "TAP TO CELEBRATE",
+    "skip": "Skip",
+    "close": "Close",
+    "coupleTitle": "Two hearts, one beautiful beginning!",
+    "coupleLine": "May their lives always shine with happiness and love.",
+    "sendBlessings": "SEND YOUR HALDI BLESSINGS",
+    "shower": "SHOWER FLOWERS",
+    "brighter": "Your blessings make this celebration brighter!",
+    "finish": "Continue",
+    "doneTitle": "HALDI KI SHUBHKAAMNAYEIN!",
+    "doneLine": "Let the wedding festivities continue!",
+    "back": "BACK TO CELEBRATIONS",
+    "replay": "Replay Haldi",
+    "continueCelebrations": "CONTINUE TO CELEBRATIONS"
+  },
+  "sangeet": {
+    "title": "SANGEET NIGHT",
+    "tagline": "An evening filled with music, magical performances, dance, and unforgettable memories.",
+    "letsDance": "Let’s Dance!",
+    "join": "JOIN THE CELEBRATION",
+    "joined": "The dance floor is waiting for you!",
+    "doneTitle": "WHAT A NIGHT TO REMEMBER!",
+    "back": "BACK TO CELEBRATIONS",
+    "replay": "Replay Sangeet",
+    "skip": "Skip",
+    "close": "Close",
+    "celebrate": "LET’S CELEBRATE"
+  },
+  "shadi": {
+    "ritualLabel": "Shadi ritual",
+    "hastmilap": "Hastmilap",
+    "gathbandhan": "Gathbandhan",
+    "skip": "Skip",
+    "closeLabel": "Close"
+  },
+  "baarat": {
+    "title": "Baarat",
+    "skip": "Skip",
+    "close": "Close"
+  }
+}
