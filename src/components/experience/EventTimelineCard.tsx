@@ -61,9 +61,6 @@ export default function EventTimelineCard({ event, active, onSelect }: Props) {
       <span className="font-serif text-[clamp(0.95rem,2.8vmin,1.15rem)] leading-tight" style={{ color: '#ffe9a8' }}>
         {name}
       </span>
-      {event.icon === 'ganesh' && (
-        <span className={`ganesh-hint text-xs font-semibold text-[#ffe9a8] ${active ? 'is-visible' : ''}`}>{t('overview.ganeshHint')}</span>
-      )}
       <span className="text-xs text-cream/90">
         {dateLabel}
         {timeLabel ? ` · ${timeLabel}` : ''}

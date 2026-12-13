@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { WeddingEvent } from '../../config/weddingEvents'
@@ -20,6 +20,17 @@ export default function HorizontalEventTimeline({ events, selectedId, onSelect }
   const scrollRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
   const [dragging, setDragging] = useState(false)
+
+  // Keeps the selected event in the middle of the timeline. Only the timeline scrolls, never the page.
+  useEffect(() => {
+    const el = scrollRef.current
+    const card = el?.querySelector<HTMLElement>(`[data-event-id="${selectedId}"]`)
+    const item = card?.closest<HTMLElement>('li')
+    if (!el || !item) return
+    const target = item.offsetLeft + item.offsetWidth / 2 - el.clientWidth / 2
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollTo({ left: Math.max(0, target), behavior: reduced ? 'auto' : 'smooth' })
+  }, [selectedId])
 
   function scrollByPage(dir: 1 | -1) {
     const el = scrollRef.current

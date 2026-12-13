@@ -22,7 +22,6 @@ interface Props {
   /** Where the timeline idol sits right now, so the enlargement starts from it. */
   from: IdolStart | null
   onClose: () => void
-  onReplay: () => void
 }
 
 /**
@@ -33,7 +32,7 @@ interface Props {
  *  4. The final message, with Continue to celebrations.
  * Skip jumps straight to the final state. Reduced motion skips the animation.
  */
-export default function GaneshBlessing({ from, onClose, onReplay }: Props) {
+export default function GaneshBlessing({ from, onClose }: Props) {
   const { t } = useTranslation()
   const reduced = useReducedMotion()
   const [stage, setStage] = useState<Stage>('enlarge')
@@ -266,9 +265,6 @@ export default function GaneshBlessing({ from, onClose, onReplay }: Props) {
           <>
             <h2 id="blessing-title" className="font-serif text-[clamp(1.5rem,5vmin,2.2rem)]" style={{ color: '#ffe9a8' }}>{t('blessing.final')}</h2>
             <p className="max-w-md text-[clamp(0.9rem,2.5vmin,1.05rem)] leading-relaxed text-cream/90">{t('blessing.finalLine')}</p>
-            <button type="button" onClick={onReplay} className="min-h-11 text-sm underline underline-offset-4 text-cream/90 focus-visible:outline-2 focus-visible:outline-gold">
-              {t('blessing.replay')}
-            </button>
           </>
         )}
       </div>

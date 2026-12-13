@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useExperience } from '../../experience/ExperienceContext'
 import { weddingEvents } from '../../config/weddingEvents'
@@ -13,16 +13,22 @@ import GaneshBlessing, { type IdolStart } from './GaneshBlessing'
 import HaldiCelebration from './HaldiCelebration'
 import SangeetNight from './SangeetNight'
 import BaaratArrival from './BaaratArrival'
-import ShadiRitual from './ShadiRitual'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import ShadiCeremony from './ShadiCeremony'
 
 /** Events that open a full-screen ceremony instead of their own screen. */
-const CEREMONY_EVENTS = ['ganesh-pujan', 'haldi', 'sangeet', 'baarat'] as const
+const CEREMONY_EVENTS = ['ganesh-pujan', 'haldi', 'sangeet', 'baarat', 'shadi'] as const
 type CeremonyId = (typeof CEREMONY_EVENTS)[number]
 
 function isCeremony(id: string): id is CeremonyId {
   return (CEREMONY_EVENTS as readonly string[]).includes(id)
 }
+
+/** The ceremonies in timeline order. After the gate opens, they play one after another. */
+const CEREMONY_ORDER = weddingEvents.map((e) => e.id).filter(isCeremony)
+/** Pause between one ceremony closing and the next opening. */
+const AUTO_GAP_MS = 1200
+/** Time allowed for the timeline's smooth scroll to bring the next event to the middle. */
+const TIMELINE_SCROLL_MS = 900
 
 interface Active {
   id: CeremonyId
@@ -36,13 +42,72 @@ interface Active {
  */
 export default function OverviewScene() {
   const { t, i18n } = useTranslation()
-  const { enterEvent, show, replay, transitioning } = useExperience()
-  const reduced = useReducedMotion()
+  const { enterEvent, show, replay, transitioning, introPending, consumeIntro } = useExperience()
   const lang = asLang(i18n.language)
   const [selectedId, setSelectedId] = useState(weddingEvents[0].id)
   const [active, setActive] = useState<Active | null>(null)
-  const [ritualOpen, setRitualOpen] = useState(false)
+  /** Index in CEREMONY_ORDER of the next ceremony to play automatically, or null when the sequence is off. */
+  const [autoNext, setAutoNext] = useState<number | null>(null)
   const selected = weddingEvents.find((e) => e.id === selectedId) ?? weddingEvents[0]
+
+  // The gate has just opened: start the sequence once. Returning to the timeline later does not restart it.
+  useEffect(() => {
+    if (introPending) {
+      consumeIntro()
+      setAutoNext(0)
+    }
+  }, [introPending, consumeIntro])
+
+  // While a ceremony plays, a click or tap anywhere returns to the timeline and stops the automatic sequence.
+  useEffect(() => {
+    if (!active) return
+    const back = () => {
+      setAutoNext(null)
+      setActive(null)
+    }
+    window.addEventListener('pointerdown', back)
+    return () => window.removeEventListener('pointerdown', back)
+  }, [active])
+
+  // Any click or key press on the page stops the automatic sequence. The ceremony already playing finishes on its own.
+  useEffect(() => {
+    if (autoNext === null) return
+    const stop = () => setAutoNext(null)
+    window.addEventListener('pointerdown', stop)
+    window.addEventListener('keydown', stop)
+    return () => {
+      window.removeEventListener('pointerdown', stop)
+      window.removeEventListener('keydown', stop)
+    }
+  }, [autoNext])
+
+  // Plays the next ceremony after a short pause, once the previous one has closed. Ganesh waits for its tap.
+  useEffect(() => {
+    if (autoNext === null || active) return
+    if (autoNext >= CEREMONY_ORDER.length) {
+      setAutoNext(null)
+      return
+    }
+    const id = CEREMONY_ORDER[autoNext]
+    // First the timeline scrolls the event to the middle; then the ceremony opens from its icon's new position.
+    let openTimer: number | undefined
+    const timer = window.setTimeout(() => {
+      setSelectedId(id)
+      openTimer = window.setTimeout(() => {
+        openCeremony(id)
+        setAutoNext(autoNext + 1)
+      }, TIMELINE_SCROLL_MS)
+    }, AUTO_GAP_MS)
+    return () => {
+      window.clearTimeout(timer)
+      if (openTimer !== undefined) window.clearTimeout(openTimer)
+    }
+    // openCeremony reads the current active ceremony; the effect re-runs whenever that changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoNext, active])
+
+  /** While the Baarat plays, the overview's own text and buttons are hidden so they cannot show through. */
+  const hideForBaarat = active?.id === 'baarat' || active?.id === 'shadi' ? 'invisible' : ''
 
   const dateText = selected.date
     ? new Intl.DateTimeFormat(INTL_LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: TIMEZONE }).format(
@@ -65,6 +130,8 @@ export default function OverviewScene() {
   }
 
   function onSelectEvent(id: string) {
+    // A guest's own tap takes over from the automatic sequence
+    setAutoNext(null)
     setSelectedId(id)
     if (isCeremony(id)) openCeremony(id)
   }
@@ -72,9 +139,6 @@ export default function OverviewScene() {
   function onEnter() {
     if (isCeremony(selected.id)) {
       openCeremony(selected.id)
-    } else if (selected.id === 'shadi' && !reduced) {
-      // Shadi plays its Hastmilap & Gathbandhan ritual first, then opens its details.
-      if (!ritualOpen) setRitualOpen(true)
     } else {
       enterEvent(selected.id)
     }
@@ -97,7 +161,7 @@ export default function OverviewScene() {
       <FlowerShower variant="ambient" count={8} rose />
 
       <div className="relative z-10 mx-auto flex min-h-full w-full max-w-3xl flex-col gap-4 px-4 pb-6 pt-[calc(env(safe-area-inset-top)+4.25rem)] text-center">
-        <header>
+        <header className={hideForBaarat}>
           <h1 id="overview-title" className="font-serif text-[clamp(1.6rem,5.5vmin,2.6rem)] tracking-wide" style={{ color: '#ffe9a8' }}>
             {t('overview.title')}
           </h1>
@@ -110,7 +174,7 @@ export default function OverviewScene() {
         <HorizontalEventTimeline events={weddingEvents} selectedId={selected.id} onSelect={onSelectEvent} />
 
         {/* Selected event details */}
-        <article aria-live="polite" className="mx-auto w-full max-w-md rounded-2xl border border-gold/50 bg-black/45 p-5 backdrop-blur">
+        <article aria-live="polite" className={`mx-auto w-full max-w-md rounded-2xl border border-gold/50 bg-black/45 p-5 backdrop-blur ${hideForBaarat}`}>
           <h2 className="font-serif text-[clamp(1.2rem,3.8vmin,1.5rem)]" style={{ color: '#ffe9a8' }}>
             {pick(selected.title, lang)}
           </h2>
@@ -140,7 +204,7 @@ export default function OverviewScene() {
           </button>
         </article>
 
-        <footer className="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <footer className={`flex flex-wrap items-center justify-center gap-3 pt-1 ${hideForBaarat}`}>
           <button
             type="button"
             onClick={() => show({ kind: 'details' })}
@@ -160,40 +224,11 @@ export default function OverviewScene() {
         </footer>
       </div>
 
-      {active?.id === 'ganesh-pujan' && (
-        <GaneshBlessing
-          key={active.key}
-          from={active.from}
-          onClose={() => setActive(null)}
-          onReplay={() => setActive((a) => (a ? { ...a, key: a.key + 1 } : a))}
-        />
-      )}
-      {active?.id === 'baarat' && (
-        <BaaratArrival key={active.key} from={active.from} onClose={() => setActive(null)} />
-      )}
-      {active?.id === 'sangeet' && (
-        <SangeetNight
-          key={active.key}
-          onClose={() => setActive(null)}
-          onReplay={() => setActive((a) => (a ? { ...a, key: a.key + 1 } : a))}
-        />
-      )}
-      {ritualOpen && (
-        <ShadiRitual
-          onDone={() => {
-            setRitualOpen(false)
-            enterEvent('shadi')
-          }}
-        />
-      )}
-      {active?.id === 'haldi' && (
-        <HaldiCelebration
-          key={active.key}
-          from={active.from}
-          onClose={() => setActive(null)}
-          onReplay={() => setActive((a) => (a ? { ...a, key: a.key + 1 } : a))}
-        />
-      )}
+      {active?.id === 'ganesh-pujan' && <GaneshBlessing key={active.key} from={active.from} onClose={() => setActive(null)} />}
+      {active?.id === 'baarat' && <BaaratArrival key={active.key} from={active.from} onClose={() => setActive(null)} />}
+      {active?.id === 'sangeet' && <SangeetNight key={active.key} onClose={() => setActive(null)} />}
+      {active?.id === 'shadi' && <ShadiCeremony key={active.key} onClose={() => setActive(null)} />}
+      {active?.id === 'haldi' && <HaldiCelebration key={active.key} from={active.from} onClose={() => setActive(null)} />}
     </section>
   )
 }

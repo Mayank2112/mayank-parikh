@@ -13,8 +13,8 @@ export const TIMEZONE = 'Asia/Kolkata'
 
 /** [PLACEHOLDER] Replace with the real names. */
 export const couple = {
-  groom: { en: '[Groom Name]', hi: '[दूल्हे का नाम]', gu: '[વરરાજાનું નામ]' } as Localized,
-  bride: { en: '[Bride Name]', hi: '[दुल्हन का नाम]', gu: '[કન્યાનું નામ]' } as Localized,
+  groom: { en: 'Mayank', hi: 'मयंक', gu: 'મયંક' } as Localized,
+  bride: { en: 'Aakansha', hi: 'आकांक्षा', gu: 'આકાંક્ષા' } as Localized,
 }
 
 /** [PLACEHOLDER] Host names. */

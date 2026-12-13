@@ -109,8 +109,8 @@ export const weddingEvents: WeddingEvent[] = [
     id: 'baarat',
     title: { en: 'Baarat', hi: 'बारात', gu: 'જાન' },
     blurb: { en: '[Short description]', hi: '[संक्षिप्त विवरण]', gu: '[ટૂંકું વર્ણન]' },
-    date: '2027-02-02', // [PLACEHOLDER]
-    startTime: '19:00', // [PLACEHOLDER]
+    date: '2027-02-02',
+    startTime: '09:00',
     venue: 'Manmandir Garden', // [PLACEHOLDER]
     theme: 'reception',
     experience: 'celebration',

@@ -27,6 +27,9 @@ export interface ExperienceValue {
   show: (view: View, opts?: { instant?: boolean }) => void
   /** Camera-through-the-gate finish: welcome to overview. */
   openedGate: () => void
+  /** True from the moment the gate opens until the overview has taken it, so the timeline plays once. */
+  introPending: boolean
+  consumeIntro: () => void
   enterEvent: (id: string) => void
   backToOverview: () => void
   /** Skip the gate animation and go straight to the timeline. */
@@ -88,7 +91,12 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
 
   const start = useCallback(() => setStarted(true), [])
 
-  const openedGate = useCallback(() => show({ kind: 'overview' }), [show])
+  const [introPending, setIntroPending] = useState(false)
+  const openedGate = useCallback(() => {
+    setIntroPending(true)
+    show({ kind: 'overview' })
+  }, [show])
+  const consumeIntro = useCallback(() => setIntroPending(false), [])
   const enterEvent = useCallback((id: string) => show({ kind: 'event', id }), [show])
   const backToOverview = useCallback(() => show({ kind: 'overview' }), [show])
   const replay = useCallback(() => show({ kind: 'welcome' }), [show])
@@ -129,6 +137,8 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       start,
       show,
       openedGate,
+      introPending,
+      consumeIntro,
       enterEvent,
       backToOverview,
       skipIntro,
@@ -138,7 +148,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       track,
       setTrackOverride: setOverride,
     }),
-    [view, transitioning, reducedMotion, guestName, start, show, openedGate, enterEvent, backToOverview, skipIntro, replay, musicOn, toggleMusic, track],
+    [view, transitioning, reducedMotion, guestName, start, show, openedGate, introPending, consumeIntro, enterEvent, backToOverview, skipIntro, replay, musicOn, toggleMusic, track],
   )
 
   return (

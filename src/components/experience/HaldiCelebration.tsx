@@ -16,7 +16,6 @@ interface Props {
   /** Where the Haldi icon sits on the timeline, so the bowl can grow out of it. */
   from: IdolStart | null
   onClose: () => void
-  onReplay: () => void
 }
 
 const FLOWER_COUNT = 26
@@ -89,7 +88,7 @@ function buildBursts(): Burst[] {
  *  6. Final text, date, time and venue, and "Continue to celebrations".
  * Skip jumps to the final state. Replay remounts the overlay. Reduced motion shows the end state directly.
  */
-export default function HaldiCelebration({ from, onClose, onReplay }: Props) {
+export default function HaldiCelebration({ from, onClose }: Props) {
   const { t, i18n } = useTranslation()
   const reduced = useReducedMotion()
   const { setTrackOverride } = useExperience()
@@ -392,9 +391,6 @@ export default function HaldiCelebration({ from, onClose, onReplay }: Props) {
               <dd>{venue}</dd>
             </div>
           </dl>
-          <button type="button" onClick={onReplay} className="min-h-11 text-sm underline underline-offset-4 text-cream/90 focus-visible:outline-2 focus-visible:outline-gold">
-            {t('haldi.replay')}
-          </button>
         </div>
       )}
     </div>

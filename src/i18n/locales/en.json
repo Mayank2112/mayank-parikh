@@ -164,15 +164,19 @@
     "home": "Go to the invitation"
   },
   "shadi": {
-    "ritualLabel": "Shadi ritual",
-    "hastmilap": "Hastmilap",
-    "gathbandhan": "Gathbandhan",
-    "skip": "Skip",
+    "ritualLabel": "Shadi ceremony",
+    "heading": "The Wedding",
+    "subheading": "Two Souls, One Beautiful Journey",
+    "description": "As two hearts unite and two families become one, we invite you to bless this beautiful beginning.",
     "closeLabel": "Close"
   },
   "baarat": {
     "title": "Baarat",
+    "eyebrow": "The Royal Baarat",
+    "heading": "Here Comes the Groom!",
+    "message": "The beats of the dhol, the joy of togetherness, and a grand royal arrival!",
     "skip": "Skip",
-    "close": "Close"
+    "close": "Close",
+    "replay": "Replay"
   }
 }

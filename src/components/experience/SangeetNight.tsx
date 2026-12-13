@@ -13,7 +13,6 @@ import GoldenParticles from './GoldenParticles'
 
 interface Props {
   onClose: () => void
-  onReplay: () => void
 }
 
 type Stage = 'intro' | 'reveal' | 'celebrating' | 'done'

@@ -32,6 +32,16 @@ export const baaratAssets = {
 }
 
 /**
+ * Shadi ceremony assets. The mandap is the Shadi icon artwork (icons/events/shadi.png), so the timeline icon and the mandap match.
+ * The bride and groom are optional transparent PNGs, not supplied yet; their slots stay empty until added.
+ */
+export const shadiAssets = {
+  mandap: 'icons/events/shadi.png',
+  bride: 'images/shadi/bride.png', // [ASSET] optional, transparent full figure
+  groom: 'images/shadi/groom.png', // [ASSET] optional, transparent full figure
+}
+
+/**
  * Sangeet Night assets, cut from the supplied artwork (public/images/sangeet/).
  * Curtains are the two panels of the purple set. The microphone and crystal disco ball are transparent PNGs.
  */

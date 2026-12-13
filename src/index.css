@@ -177,16 +177,6 @@ body {
   100% { transform: translateY(-90px) scale(0.2); opacity: 0; }
 }
 
-.ganesh-hint {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.group:hover .ganesh-hint,
-.ganesh-hint.is-visible {
-  opacity: 1;
-}
-
 /* Diya flicker in the blessing. */
 .diya-flicker {
   animation: diya-flicker 1.8s ease-in-out infinite alternate;
