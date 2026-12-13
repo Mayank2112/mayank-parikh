@@ -50,7 +50,7 @@ export const family: FamilyMember[] = [
 ]
 
 /** Public invite URL used by share buttons. [PLACEHOLDER] */
-export const inviteUrl = 'https://your-cloudfront-domain.example.com/wedding/invite'
+export const inviteUrl = 'https://mayank2112.github.io/mayank-parikh/wedding/invite'
 
 /** Shape used by the .ics generator. */
 export interface EventItem {

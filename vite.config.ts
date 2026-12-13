@@ -7,7 +7,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // Root-absolute base: the invite lives at /wedding/invite, so relative asset paths would break there.
-  base: '/',
+  // GitHub Pages project sites are served under /<repo>/, so the workflow sets VITE_BASE_PATH.
+  base: process.env.VITE_BASE_PATH ?? '/',
   test: {
     environment: 'happy-dom',
     include: ['src/**/*.test.{ts,tsx}'],
