@@ -32,7 +32,7 @@ function ViewRouter({ view }: { view: View }) {
       event={event}
       copy={{
         title: pick(event.title, lang),
-        lines: [pick(event.blurb, lang)],
+        lines: [pick(event.blurb, lang)].filter(Boolean),
         cta: t('scenes.generic.cta'),
       }}
     />

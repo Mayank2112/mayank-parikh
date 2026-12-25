@@ -60,7 +60,7 @@ export const weddingEvents: WeddingEvent[] = [
     },
     date: '2027-02-01', // [PLACEHOLDER]
     startTime: '09:00', // [PLACEHOLDER]
-    venue: 'Manmandir Garden', // [PLACEHOLDER]
+    venue: 'Manmandir Garden, Silicon City, Indore',
     theme: 'divine',
     experience: 'blessing',
     icon: 'ganesh',
@@ -81,7 +81,7 @@ export const weddingEvents: WeddingEvent[] = [
     },
     date: '2027-02-01', // [PLACEHOLDER]
     startTime: '13:00', // [PLACEHOLDER]
-    venue: 'Manmandir Garden', // [PLACEHOLDER]
+    venue: 'Manmandir Garden, Silicon City, Indore',
     theme: 'turmeric',
     experience: 'turmeric',
     icon: 'haldi',
@@ -98,7 +98,7 @@ export const weddingEvents: WeddingEvent[] = [
     },
     date: '2027-02-01',
     startTime: '19:00',
-    venue: null, // [PLACEHOLDER] venue not yet confirmed
+    venue: 'Manmandir Garden, Silicon City, Indore',
     theme: 'sangeet',
     experience: 'celebration',
     icon: 'sangeet',
@@ -108,10 +108,10 @@ export const weddingEvents: WeddingEvent[] = [
   {
     id: 'baarat',
     title: { en: 'Baarat', hi: 'बारात', gu: 'જાન' },
-    blurb: { en: '[Short description]', hi: '[संक्षिप्त विवरण]', gu: '[ટૂંકું વર્ણન]' },
+    blurb: { en: '', hi: '', gu: '' },
     date: '2027-02-02',
     startTime: '09:00',
-    venue: 'Manmandir Garden', // [PLACEHOLDER]
+    venue: 'Manmandir Garden, Silicon City, Indore',
     theme: 'reception',
     experience: 'celebration',
     icon: 'baarat',
@@ -125,7 +125,7 @@ export const weddingEvents: WeddingEvent[] = [
     date: '2027-02-02',
     startTime: '11:45',
     endTime: null,
-    venue: 'Manmandir Garden',
+    venue: 'Manmandir Garden, Silicon City, Indore',
     theme: 'wedding',
     experience: 'celebration',
     icon: 'shadi',

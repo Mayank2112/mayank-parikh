@@ -50,6 +50,7 @@ const ExperienceContext = createContext<ExperienceValue | null>(null)
 function trackFor(view: View): TrackId {
   if (view.kind === 'welcome' || view.kind === 'overview') return 'invitation'
   if (view.kind === 'event') return findEvent(view.id)?.music ?? 'celebration'
+  if (view.kind === 'details') return 'details'
   return 'celebration'
 }
 

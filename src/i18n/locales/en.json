@@ -52,8 +52,14 @@
     "copied": "Address copied!",
     "copyFailed": "Could not copy. Please select and copy manually."
   },
-  "family": {
-    "title": "Family"
+  "invitation": {
+    "intro": "You are cordially invited to the beautiful wedding of",
+    "grandson": "Grandson of",
+    "son": "son of",
+    "brother": "brother of",
+    "mamu": "and the one and only mamu of",
+    "with": "with",
+    "daughter": "Daughter of"
   },
   "songs": {
     "title": "Song requests",
@@ -95,10 +101,9 @@
   },
   "welcome": {
     "blessing": "॥ श्री गणेशाय नमः ॥",
+    "ganesh": "Shree Ganeshay Namah",
     "hello": "HELLO,",
     "guestDefault": "DEAR GUEST",
-    "family": "The Parikh Family",
-    "invites": "cordially invites you to celebrate",
     "title": "THE WEDDING CELEBRATION",
     "message": "With love, blessings and joy, we invite you to be part of our special celebration.",
     "tapGate": "✨ TAP THE GATE TO ENTER ✨"

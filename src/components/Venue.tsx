@@ -13,12 +13,13 @@ export default function Venue() {
   }
 
   return (
-    <section id="venue" aria-labelledby="venue-title" className="mx-auto max-w-xl px-4 py-12 text-center">
-      <h2 id="venue-title" className="font-serif text-3xl text-maroon">
+    <section id="venue" aria-labelledby="venue-title" className="text-center">
+      <h2 id="venue-title" className="font-serif text-3xl tracking-wide" style={{ color: '#ffe9a8' }}>
         {t('venue.title')}
       </h2>
-      <p className="mt-4 text-xl font-semibold text-ink">{venue.name}</p>
-      <address className="mt-1 not-italic text-ink/90">{venue.address}</address>
+      <div aria-hidden="true" className="mx-auto mt-3 h-px w-16 bg-gold/70" />
+      <p className="mt-4 text-xl font-semibold" style={{ color: '#ffe9a8' }}>{venue.name}</p>
+      <address className="mt-1 not-italic text-cream/90">{venue.address}</address>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
         {/* maps.google.com links open the native Maps app on phones */}
@@ -26,19 +27,20 @@ export default function Venue() {
           href={venue.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-11 items-center justify-center rounded-full bg-maroon px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="flex min-h-11 items-center justify-center rounded-full px-5 font-semibold shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          style={{ background: '#e0b04a', color: '#2b1a05' }}
         >
           {t('venue.openMaps')}
         </a>
         <button
           type="button"
           onClick={onCopy}
-          className="min-h-11 rounded-full border border-maroon px-5 font-semibold text-maroon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="min-h-11 rounded-full border border-gold/70 px-5 font-semibold text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           {t('venue.copyAddress')}
         </button>
       </div>
-      <p role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-ink">
+      <p role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-cream">
         {status === 'copied' && t('venue.copied')}
         {status === 'failed' && t('venue.copyFailed')}
       </p>

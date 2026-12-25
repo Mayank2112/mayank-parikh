@@ -1,0 +1,1 @@
+const probe = `JSON.stringify([...document.querySelectorAll('.grand-beat, .grand-names, .grand-final, )].map(el => ({c: el.className.toString().slice(0,40), op: getComputedStyle(el).opacity, t: el.textContent.trim().slice(0,30)})))`;

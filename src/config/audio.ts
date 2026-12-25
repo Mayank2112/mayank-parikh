@@ -4,7 +4,7 @@
  * tracks (MP3 or WAV) and update `src` here if the extension changes.
  */
 
-export type TrackId = 'invitation' | 'ganesh' | 'haldi' | 'celebration'
+export type TrackId = 'invitation' | 'ganesh' | 'haldi' | 'celebration' | 'details'
 
 export interface Track {
   /** Path relative to public/. */
@@ -18,6 +18,8 @@ export const tracks: Record<TrackId, Track> = {
   ganesh: { src: 'music/ganesh-devotional.wav', title: 'Devotional instrumental' }, // [PLACEHOLDER]
   haldi: { src: 'music/haldi-dhol.wav', title: 'Festive dhol' }, // [PLACEHOLDER]
   celebration: { src: 'music/celebration.wav', title: 'Celebration instrumental' }, // [PLACEHOLDER]
+  // Venue & details page background music.
+  details: { src: 'music/wedding.mp3', title: 'Wedding instrumental' },
 }
 
 /** One-shot sound played when the Ganesh blessing is received. */

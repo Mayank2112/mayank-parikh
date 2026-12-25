@@ -137,6 +137,63 @@ body {
   .icon-float { animation: none; }
 }
 
+/* Welcome gate text: rises in once, in order (CSS, so it does not depend on the GSAP ticker). */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  animation: rise-in 1.1s ease-out both;
+}
+
+/* Typed introduction over the dimmed gate. Each label is typed one letter at a time (grand-letter, delay set per letter);
+   the names appear all at once (grand-names); each beat lives for its own duration (grand-beat). */
+@keyframes grand-beat {
+  0% { opacity: 0; }
+  0.5% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes grand-letter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.grand-letter {
+  animation: grand-letter 0.3s ease-out both;
+}
+@keyframes grand-names-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.grand-names {
+  animation: grand-names-in 0.8s ease-out both;
+}
+
+/* The groom's name lands after the last beat, and stays. */
+@keyframes grand-final-in {
+  from { opacity: 0; letter-spacing: 0.4em; filter: blur(6px); }
+  to { opacity: 1; letter-spacing: normal; filter: blur(0); }
+}
+.grand-final {
+  animation: grand-final-in 1.8s ease-out both;
+}
+
+/* Fades an element out and holds it hidden: the greeting, the introduction stage, and the dim. */
+@keyframes grand-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .grand-beat,
+  .grand-letter,
+  .grand-names,
+  .grand-final {
+    animation: none;
+  }
+}
+
 /* Lord Ganesha on the timeline: aura, sparks, and hover hint. */
 .ganesh-aura {
   background: radial-gradient(circle, rgba(255, 211, 77, 0.45) 0%, rgba(255, 211, 77, 0) 70%);

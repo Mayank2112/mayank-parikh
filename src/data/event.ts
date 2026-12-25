@@ -31,23 +31,31 @@ export const dates = {
 
 export const venue = {
   name: 'Manmandir Garden',
-  address: 'Silicon City, Indore, Madhya Pradesh, India',
+  address: 'Silicon City, Indore',
   // [PLACEHOLDER] Paste the real Google Maps share link here.
   mapsUrl: 'https://maps.google.com/?q=Manmandir+Garden+Silicon+City+Indore',
 }
 
-export interface FamilyMember {
-  name: string
-  role: Localized
+/**
+ * The groom's family, as named in the invitation lines. Hindi and Gujarati spellings are transliterations
+ * and need review. Saurabh (jiju) is stored but not in the invitation lines yet.
+ */
+export const relatives = {
+  groom: { en: 'Mayank Parikh', hi: 'मयंक परीख', gu: 'મયંક પરીખ' } as Localized,
+  dadaji: { en: 'Late Hasmukh Bhai Parikh', hi: 'स्व. हसमुख भाई परीख', gu: 'સ્વ. હસમુખ ભાઈ પરીખ' } as Localized,
+  dadiji: { en: 'Late Kanak Ben Parikh', hi: 'स्व. कनक बेन परीख', gu: 'સ્વ. કનક બેન પરીખ' } as Localized,
+  papa: { en: 'Yogendra Parikh', hi: 'योगेंद्र परीख', gu: 'યોગેન્દ્ર પરીખ' } as Localized,
+  mummy: { en: 'Archana Parikh', hi: 'अर्चना परीख', gu: 'અર્ચના પરીખ' } as Localized,
+  didi: { en: 'Anjali Parikh', hi: 'अंजलि परीख', gu: 'અંજલિ પરીખ' } as Localized,
+  jiju: { en: 'Saurabh Parikh', hi: 'सौरभ परीख', gu: 'સૌરભ પરીખ' } as Localized,
+  /** Didi and Jiju together, as shown on the "only brother of" line. */
+  didiJiju: { en: 'Mrs. Anjali Saurabh Parikh', hi: 'श्रीमती अंजलि सौरभ परीख', gu: 'શ્રીમતી અંજલિ સૌરભ પરીખ' } as Localized,
+  nephew: { en: 'Pransh', hi: 'प्रांश', gu: 'પ્રાંશ' } as Localized,
+  brideFather: { en: 'Ashok Kunjbihari Shah', hi: 'अशोक कुंजबिहारी शाह', gu: 'અશોક કુંજબિહારી શાહ' } as Localized,
+  brideMother: { en: 'Sangeeta Shah', hi: 'संगीता शाह', gu: 'સંગીતા શાહ' } as Localized,
+  /** Bride's full name, shown with the groom's at the end of the introduction. */
+  brideFull: { en: 'Aakansha Shah', hi: 'आकांक्षा शाह', gu: 'આકાંક્ષા શાહ' } as Localized,
 }
-
-/** [PLACEHOLDER] Replace with real family names and roles. */
-export const family: FamilyMember[] = [
-  { name: '[Name]', role: { en: '[Father of the Groom]', hi: '[दूल्हे के पिता]', gu: '[વરરાજાના પિતા]' } },
-  { name: '[Name]', role: { en: '[Mother of the Groom]', hi: '[दूल्हे की माता]', gu: '[વરરાજાના માતા]' } },
-  { name: '[Name]', role: { en: '[Father of the Bride]', hi: '[दुल्हन के पिता]', gu: '[કન્યાના પિતા]' } },
-  { name: '[Name]', role: { en: '[Mother of the Bride]', hi: '[दुल्हन की माता]', gu: '[કન્યાના માતા]' } },
-]
 
 /** Public invite URL used by share buttons. [PLACEHOLDER] */
 export const inviteUrl = 'https://mayank2112.github.io/mayank-parikh/wedding/invite'

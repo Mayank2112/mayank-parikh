@@ -192,7 +192,9 @@ export default function OverviewScene() {
               <dd>{selected.venue ?? t('scenes.meta.tba')}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-[clamp(0.85rem,2.3vmin,0.98rem)] leading-relaxed text-cream/90">{pick(selected.blurb, lang)}</p>
+          {pick(selected.blurb, lang) && (
+            <p className="mt-3 text-[clamp(0.85rem,2.3vmin,0.98rem)] leading-relaxed text-cream/90">{pick(selected.blurb, lang)}</p>
+          )}
           <button
             type="button"
             onClick={onEnter}
