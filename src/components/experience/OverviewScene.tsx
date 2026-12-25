@@ -42,7 +42,7 @@ interface Active {
  */
 export default function OverviewScene() {
   const { t, i18n } = useTranslation()
-  const { enterEvent, show, replay, transitioning, introPending, consumeIntro } = useExperience()
+  const { enterEvent, show, replay, transitioning, introPending, consumeIntro, setAutoPlaying } = useExperience()
   const lang = asLang(i18n.language)
   const [selectedId, setSelectedId] = useState(weddingEvents[0].id)
   const [active, setActive] = useState<Active | null>(null)
@@ -57,6 +57,12 @@ export default function OverviewScene() {
       setAutoNext(0)
     }
   }, [introPending, consumeIntro])
+
+  // Tell the rest of the screen while the automatic sequence runs, so the top controls and buttons can hide.
+  useEffect(() => {
+    setAutoPlaying(autoNext !== null)
+  }, [autoNext, setAutoPlaying])
+  useEffect(() => () => setAutoPlaying(false), [setAutoPlaying])
 
   // While a ceremony plays, a click or tap anywhere returns to the timeline and stops the automatic sequence.
   useEffect(() => {
@@ -108,6 +114,8 @@ export default function OverviewScene() {
 
   /** While the Baarat plays, the overview's own text and buttons are hidden so they cannot show through. */
   const hideForBaarat = active?.id === 'baarat' || active?.id === 'shadi' ? 'invisible' : ''
+  /** Enter and the footer buttons hide during the automatic sequence; the timeline icons stay so progress is visible. */
+  const hideForAuto = autoNext !== null ? 'invisible' : ''
 
   const dateText = selected.date
     ? new Intl.DateTimeFormat(INTL_LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: TIMEZONE }).format(
@@ -199,14 +207,14 @@ export default function OverviewScene() {
             type="button"
             onClick={onEnter}
             disabled={transitioning}
-            className="mt-4 min-h-12 w-full rounded-full px-6 py-3 font-semibold tracking-wide shadow-lg transition-transform active:scale-[0.98] disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className={`mt-4 min-h-12 w-full rounded-full px-6 py-3 font-semibold tracking-wide shadow-lg transition-transform active:scale-[0.98] disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${hideForAuto}`}
             style={{ background: '#e0b04a', color: '#2b1a05' }}
           >
             {t('overview.enter')}
           </button>
         </article>
 
-        <footer className={`flex flex-wrap items-center justify-center gap-3 pt-1 ${hideForBaarat}`}>
+        <footer className={`flex flex-wrap items-center justify-center gap-3 pt-1 ${hideForBaarat} ${hideForAuto}`}>
           <button
             type="button"
             onClick={() => show({ kind: 'details' })}

@@ -42,6 +42,9 @@ export interface ExperienceValue {
   track: TrackId
   /** Let a full-screen ceremony set its own track (e.g. dhol for Haldi). Pass null to release. */
   setTrackOverride: (track: TrackId | null) => void
+  /** True while the timeline plays its automatic sequence: the top controls and overview buttons hide. */
+  autoPlaying: boolean
+  setAutoPlaying: (on: boolean) => void
 }
 
 const ExperienceContext = createContext<ExperienceValue | null>(null)
@@ -64,6 +67,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   const reducedMotion = useReducedMotion()
   // Read once at load: the URL is the guest's personal link.
   const [override, setOverride] = useState<TrackId | null>(null)
+  const [autoPlaying, setAutoPlaying] = useState(false)
   const [guestName] = useState(() => guestNameFromSearch(window.location.search))
 
   const show = useCallback(
@@ -148,8 +152,10 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       toggleMusic,
       track,
       setTrackOverride: setOverride,
+      autoPlaying,
+      setAutoPlaying,
     }),
-    [view, transitioning, reducedMotion, guestName, start, show, openedGate, introPending, consumeIntro, enterEvent, backToOverview, skipIntro, replay, musicOn, toggleMusic, track],
+    [view, transitioning, reducedMotion, guestName, start, show, openedGate, introPending, consumeIntro, enterEvent, backToOverview, skipIntro, replay, musicOn, toggleMusic, track, autoPlaying],
   )
 
   return (

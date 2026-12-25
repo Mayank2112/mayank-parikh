@@ -9,13 +9,14 @@ import MusicController from './MusicController'
  */
 export default function ExperienceChrome() {
   const { t } = useTranslation()
-  const { view, skipIntro, transitioning } = useExperience()
+  const { view, skipIntro, transitioning, autoPlaying } = useExperience()
 
+  // During the automatic timeline sequence the speaker and language controls are hidden.
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-2 px-3 pt-[max(env(safe-area-inset-top),0.5rem)]">
       <div className="pointer-events-auto flex items-center gap-2">
-        <MusicController />
-        {view.kind === 'welcome' && (
+        {!autoPlaying && <MusicController />}
+        {view.kind === 'welcome' && !autoPlaying && (
           <button
             type="button"
             onClick={skipIntro}
@@ -26,9 +27,11 @@ export default function ExperienceChrome() {
           </button>
         )}
       </div>
-      <div className="pointer-events-auto">
-        <LanguageToggle />
-      </div>
+      {!autoPlaying && (
+        <div className="pointer-events-auto">
+          <LanguageToggle />
+        </div>
+      )}
     </header>
   )
 }
