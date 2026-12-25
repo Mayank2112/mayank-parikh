@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useExperience } from '../../experience/ExperienceContext'
 import { gsap } from 'gsap'
 import { ganeshBlessing } from '../../config/blessing'
 import { publicUrl } from '../../config/assets'
@@ -34,6 +35,7 @@ interface Props {
  */
 export default function GaneshBlessing({ from, onClose }: Props) {
   const { t } = useTranslation()
+  const { autoPlaying } = useExperience()
   const reduced = useReducedMotion()
   const [stage, setStage] = useState<Stage>('enlarge')
   const [portraitOk, setPortraitOk] = useState(true)
@@ -239,7 +241,7 @@ export default function GaneshBlessing({ from, onClose }: Props) {
       </div>
 
       {/* Close / skip */}
-      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3 pt-[max(env(safe-area-inset-top),0.5rem)]">
+      <div style={autoPlaying ? { visibility: 'hidden' } : undefined} className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3 pt-[max(env(safe-area-inset-top),0.5rem)]">
         {!showFinal ? (
           <button type="button" onClick={onSkip} className="min-h-11 rounded-full border border-gold/60 bg-black/40 px-4 text-sm text-cream focus-visible:outline-2 focus-visible:outline-gold">
             {t('blessing.skip')}

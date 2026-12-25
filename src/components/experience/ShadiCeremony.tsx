@@ -84,7 +84,7 @@ interface Props {
 export default function ShadiCeremony({ onClose }: Props) {
   const { t, i18n } = useTranslation()
   const reduced = useReducedMotion()
-  const { setTrackOverride } = useExperience()
+  const { setTrackOverride, autoPlaying } = useExperience()
   const lang = asLang(i18n.language)
   const [burst, setBurst] = useState(0)
   const event = weddingEvents.find((e) => e.id === 'shadi') ?? weddingEvents[0]
@@ -414,7 +414,7 @@ export default function ShadiCeremony({ onClose }: Props) {
       {!reduced && burst > 0 && <FlowerShower key={burst} variant="burst" burstKey={burst} count={36} rose />}
 
       {/* Only ✕ returns to the timeline. Clicking the Shadi icon again replays the ceremony. */}
-      <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-end px-3 pt-[calc(env(safe-area-inset-top)+4.25rem)]">
+      <div style={autoPlaying ? { visibility: 'hidden' } : undefined} className="absolute inset-x-0 top-0 z-20 flex items-center justify-end px-3 pt-[calc(env(safe-area-inset-top)+4.25rem)]">
         <button type="button" onClick={close} aria-label={t('shadi.closeLabel')} className={iconBtn}>
           ✕
         </button>

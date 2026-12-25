@@ -63,7 +63,7 @@ function buildBursts(): BurstSpec[] {
 export default function BaaratArrival({ from, onClose }: Props) {
   const { t, i18n } = useTranslation()
   const reduced = useReducedMotion()
-  const { setTrackOverride } = useExperience()
+  const { setTrackOverride, autoPlaying } = useExperience()
   const lang = asLang(i18n.language)
   const [bursts] = useState(buildBursts)
   const event = weddingEvents.find((e) => e.id === 'baarat') ?? weddingEvents[0]
@@ -394,7 +394,7 @@ export default function BaaratArrival({ from, onClose }: Props) {
       {!reduced && <Fireworks bursts={bursts} />}
 
       {/* Controls */}
-      <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+4.25rem)]">
+      <div style={autoPlaying ? { visibility: 'hidden' } : undefined} className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+4.25rem)]">
         <button type="button" onClick={skip} className={btn}>
           {t('baarat.skip')}
         </button>

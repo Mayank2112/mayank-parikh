@@ -84,7 +84,7 @@ function MovingHead({ color, id }: { color: string; id: string }) {
 export default function SangeetNight({ onClose }: Props) {
   const { t, i18n } = useTranslation()
   const reduced = useReducedMotion()
-  const { setTrackOverride } = useExperience()
+  const { setTrackOverride, autoPlaying } = useExperience()
   const [stage, setStage] = useState<Stage>('intro')
   const [confetti] = useState(() =>
     Array.from({ length: CONFETTI_COUNT }, () => ({
@@ -431,7 +431,7 @@ export default function SangeetNight({ onClose }: Props) {
       )}
 
       {/* Skip / close */}
-      <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-3 pt-[max(env(safe-area-inset-top),0.5rem)]">
+      <div style={autoPlaying ? { visibility: 'hidden' } : undefined} className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-3 pt-[max(env(safe-area-inset-top),0.5rem)]">
         {stage === 'intro' ? (
           <button type="button" onClick={skip} className="min-h-11 rounded-full border border-gold/60 bg-black/40 px-4 text-sm text-cream focus-visible:outline-2 focus-visible:outline-gold">
             {t('sangeet.skip')}
